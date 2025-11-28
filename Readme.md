@@ -37,7 +37,7 @@ bash
 pip install -r requirements.txt
 requirements.txt should include:
 
-shell
+
 
 fastapi
 uvicorn
@@ -61,13 +61,13 @@ Endpoint: POST /operators/
 
 Request body:
 
-json
-
+```
 {
     "name": "Operator 1",
     "active": true,
     "load_limit": 5
 }
+```
 Response: data of the created operator.
 
 Create Sources (Bots)
@@ -75,45 +75,48 @@ Endpoint: POST /sources/
 
 Request body:
 
-json
+```
 
 {
     "name": "Source A"
 }
+```
 After creating a source, you can assign operators and their weights:
 
 Endpoint: POST /sources/{source_id}/operators/
 
-json
+```
 
 {
     "operator_id": 1,
     "weight": 30
 }
+```
 Create Leads (Clients)
 Endpoint: POST /leads/
 
 Request body:
 
-json
+```
 
 {
     "name": "John Doe",
     "email": "john@example.com",
     "phone": "+123456789"
 }
+```
 Register a Contact (Inquiry)
 Endpoint: POST /contacts/
 
 Request body:
 
-json
-
+```
 {
     "lead_id": 1,
     "source_id": 1,
     "message": "Hello, I would like some information"
 }
+```
 Internally, the system:
 
 Checks if the lead exists; creates it if it does not.
@@ -124,14 +127,14 @@ Assigns an operator based on weights and load limits.
 
 Creates the contact and returns the assigned operator.
 
-View Status
+# View Status
 GET /leads/ — list of leads
 
 GET /contacts/ — list of contacts
 
 GET /stats/ — lead distribution across operators and sources
 
-Lead Assignment Algorithm
+# Lead Assignment Algorithm
 Only active operators with load < limit are considered.
 
 Among available operators, one is selected probabilistically according to weights.
@@ -154,86 +157,93 @@ Use Swagger UI: http://127.0.0.1:8000/docs
     "active": true,
     "load_limit": 5
 }
+```
 Repeat for additional operators:
 
-json
+```
 
 {
     "name": "Operator 2",
     "active": true,
     "load_limit": 3
 }
+```
 Response: Created operator details (id, name, active, load_limit).
 
 Check all operators: GET /operators/
 
-Step 2: Create Sources (Bots)
+# Step 2: Create Sources (Bots)
 Endpoint: POST /sources/
 Purpose: Add sources (bots) from which leads will come.
 Request body example:
 
-json
-
+```
 {
     "name": "Source A"
 }
+
+```
 Repeat for additional sources:
 
-json
-
+```
 {
     "name": "Source B"
 }
+
+```
 Response: Created source details (id, name).
 
 Check all sources: GET /sources/
 
-Step 3: Assign Operators to Sources with Weights
+# Step 3: Assign Operators to Sources with Weights
 Endpoint: POST /sources/{source_id}/operators
 Purpose: Define which operators handle each source and their weight (competency share).
 Path parameter: source_id — ID of the source.
 Request body example:
 
-json
+```
 
 {
     "operator_id": 1,
     "weight": 50
 }
-json
+
 
 {
     "operator_id": 2,
     "weight": 50
 }
+
+```
 Response: Confirmation of assignment.
 
-Step 4: Create Leads (Clients)
+# Step 4: Create Leads (Clients)
 Endpoint: POST /leads/
 Purpose: Add new clients.
 Request body example:
 
-json
-
+```
 {
     "name": "John Doe",
     "email": "john@example.com",
     "phone": "+123456789"
 }
+```
 Repeat for another lead:
 
-json
 
+```
 {
     "name": "Jane Smith",
     "email": "jane@example.com",
     "phone": "+987654321"
 }
+```
 Response: Created lead details (id, name, email, phone).
 
 Check all leads: GET /leads/
 
-Step 5: Register a Contact (Lead Inquiry)
+# Step 5: Register a Contact (Lead Inquiry)
 Endpoint: POST /contacts/
 Purpose: Log a lead's inquiry and automatically assign an operator.
 Request body example:
@@ -255,13 +265,13 @@ Operator is selected probabilistically according to weights.
 
 If no suitable operator exists, contact can be created without operator (or return 4xx, configurable).
 
-Step 6: View Stats
+# Step 6: View Stats
 Endpoint: GET /stats/
 Purpose: See distribution of contacts per operator and per source.
 Response example:
 
-json
 
+```
 {
   "Source A": {
     "Operator 1": 2,
@@ -271,16 +281,18 @@ json
     "Operator 1": 1
   }
 }
-Quick Test Flow in Swagger:
-POST /operators/ → Create operators.
+```
+# Quick Test Flow in Swagger:
 
-POST /sources/ → Create sources.
+1. POST /operators/ → Create operators.
 
-POST /sources/{source_id}/operators → Assign operators to sources with weights.
+2. POST /sources/ → Create sources.
 
-POST /leads/ → Create leads.
+3. POST /sources/{source_id}/operators → Assign operators to sources with weights.
 
-POST /contacts/ → Create contacts and auto-assign operators.
+4. POST /leads/ → Create leads.
 
-GET /leads/, GET /contacts/, GET /stats/ → Verify results.
+5. POST /contacts/ → Create contacts and auto-assign operators.
+
+6. GET /leads/, GET /contacts/, GET /stats/ → Verify results.
 
