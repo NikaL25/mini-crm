@@ -14,8 +14,11 @@ The project is fully asynchronous using **FastAPI**, **SQLAlchemy Async**, and *
 ---
 
 ## Installation and Running
+```
 git clone https://github.com/NikaL25/mini-crm.git
+
 cd mini-crm
+```
 ### 1. Create a virtual environment
 ```bash
 python -m venv venv
