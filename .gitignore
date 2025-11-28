@@ -1,0 +1,89 @@
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.egg
+*.manifest
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# -------------------------
+# IDE / Editors
+# -------------------------
+# VS Code
+.vscode/
+.settings/
+*.code-workspace
+
+# PyCharm / IntelliJ
+.idea/
+
+# -------------------------
+# Databases / Local files
+# -------------------------
+# SQLite DB (your file)
+mini_crm.db
+*.sqlite3
+*.db
+
+# Redis dump (if used locally)
+dump.rdb
+
+# -------------------------
+# Logs
+# -------------------------
+logs/
+*.log
+
+# -------------------------
+# Environment variables
+# -------------------------
+.env
+.env.*
+*.env
+
+# -------------------------
+# Static / build / cache
+# -------------------------
+dist/
+build/
+*.bak
+*.tmp
+*.temp
+
+# FastAPI static files (if generated)
+static/
+media/
+
+# -------------------------
+# MyPy / Ruff / Coverage / pytest
+# -------------------------
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+coverage.xml
+htmlcov/
+.pytest_cache/
+
+# -------------------------
+# Docker
+# -------------------------
+*.pid
+*.pid.lock
+
+# -------------------------
+# OS system files
+# -------------------------
+# macOS
+.DS_Store
+# Windows
+Thumbs.db
+ehthumbs.db
