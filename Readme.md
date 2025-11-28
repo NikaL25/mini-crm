@@ -151,7 +151,7 @@ Use Swagger UI: http://127.0.0.1:8000/docs
 **Endpoint:** POST /operators/  
 **Purpose:** Add operators who will handle leads.  
 **Request body example:**
-```json
+```
 {
     "name": "Operator 1",
     "active": true,
@@ -248,13 +248,14 @@ Endpoint: POST /contacts/
 Purpose: Log a lead's inquiry and automatically assign an operator.
 Request body example:
 
-json
+```
 
 {
     "lead_id": 1,
     "source_id": 1,
     "message": "Hello, I want information"
 }
+```
 Response: Contact details including the assigned operator.
 
 Notes on operator assignment:
